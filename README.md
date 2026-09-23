@@ -1,3 +1,5 @@
+
+
 # ACWM-Phys
 
 **ACWM-Phys: Investigating Generalized Physical Interaction in Action-Conditioned Video World Models**
@@ -135,7 +137,7 @@ All checkpoints are DiT-S (~200M parameters), trained for 100k steps with flow m
 | Push Cube | Rigid-Body | 2 | 240×240 | [link](https://huggingface.co/t1an/ACWM-Phys-checkpoints/blob/main/VideoDiT_S_push_cube_240x240/latest.pt) |
 | Stack Cube | Rigid-Body | 7 | 240×240 | [link](https://huggingface.co/t1an/ACWM-Phys-checkpoints/blob/main/VideoDiT_S_stack_cube_240x240/latest.pt) |
 | Push Rope | Deformable | 2 | 240×240 | [link](https://huggingface.co/t1an/ACWM-Phys-checkpoints/blob/main/VideoDiT_S_push_rope_240x240/latest.pt) |
-| Cloth Move | Deformable | 3 | 240×240 | [link](https://huggingface.co/t1an/ACWM-Phys-checkpoints/blob/main/VideoDiT_S_clothmove_240x240_240x240/latest.pt) |
+| Cloth Move | Deformable | 8 | 240×240 | [link](https://huggingface.co/t1an/ACWM-Phys-checkpoints/blob/main/VideoDiT_S_clothmove_240x240_240x240/latest.pt) |
 | Push Sand | Particle | 7 | 240×400 | [link](https://huggingface.co/t1an/ACWM-Phys-checkpoints/blob/main/VideoDiT_S_push_sand_240x400/latest.pt) |
 | Pour Water | Particle | 4 | 240×240 | [link](https://huggingface.co/t1an/ACWM-Phys-checkpoints/blob/main/VideoDiT_S_pour_water_240x240/latest.pt) |
 | Robot Arm | Kinematics | 7 | 240×240 | [link](https://huggingface.co/t1an/ACWM-Phys-checkpoints/blob/main/VideoDiT_S_robot_arm_240x240/latest.pt) |
