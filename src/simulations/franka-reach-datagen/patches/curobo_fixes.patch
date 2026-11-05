@@ -1,0 +1,36 @@
+diff -ruN a/src/curobo/graph/graph_base.py b/src/curobo/graph/graph_base.py
+--- a/src/curobo/graph/graph_base.py	2026-11-03 02:30:18.998679807 -0500
++++ b/src/curobo/graph/graph_base.py	2026-11-03 02:30:19.186363170 -0500
+@@ -166,6 +166,7 @@
+             base_config_data["world_collision_checker_cfg"],
+             world_model,
+             world_coll_checker=world_coll_checker,
++            tensor_args=tensor_args,
+         )
+         arm_base = ArmBase(cfg)
+ 
+@@ -179,6 +180,7 @@
+                 base_config_data["world_collision_checker_cfg"],
+                 world_model,
+                 world_coll_checker=world_coll_checker,
++                tensor_args=tensor_args,
+             )
+             arm_base_cg_rollout = ArmBase(cfg_cg)
+         else:
+diff -ruN a/src/curobo/wrap/reacher/motion_gen.py b/src/curobo/wrap/reacher/motion_gen.py
+--- a/src/curobo/wrap/reacher/motion_gen.py	2026-11-03 02:30:19.150681442 -0500
++++ b/src/curobo/wrap/reacher/motion_gen.py	2026-11-03 02:30:19.186522941 -0500
+@@ -1392,7 +1392,12 @@
+                 if isinstance(current_tensor, torch.Tensor) and isinstance(
+                     source_tensor, torch.Tensor
+                 ):
+-                    current_tensor[idx] = source_tensor[idx]
++                    if source_tensor.dim() == 0 or current_tensor.dim() == 0:
++                        # 0-d scalar: produced by non-batch trajopt best_select when batch_size==1.
++                        # Both tensors are scalars so just replace in-place.
++                        current_tensor = source_tensor.clone()
++                    else:
++                        current_tensor[idx] = source_tensor[idx]
+                 elif isinstance(current_tensor, JointState) and isinstance(
+                     source_tensor, JointState
+                 ):

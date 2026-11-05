@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "franka-reach-datagen"
+version = "0.1.0"
+description = "Generate Franka reach data in the ACWM-Phys robot_arm format with Isaac Lab and cuRobo."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+# Isaac Sim, Isaac Lab, and cuRobo are installed separately; see the README.
+dependencies = ["h5py", "imageio", "imageio-ffmpeg", "numpy", "torch", "tqdm"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.setuptools]
+packages = ["franka_reach_datagen"]
